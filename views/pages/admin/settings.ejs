@@ -1,0 +1,69 @@
+<%#
+  Admin settings: override switches, the invite lifetime, items per page and the time format, plus what is in effect
+  now (signed-in shell).
+  Rendered by GET and POST /admin/settings (routes/pages/admin/settings.js).
+  Locals:
+    title, csrfToken (chrome locals); notice, error (see partials/notices.ejs)
+    switches: [{ name, title, help, checked }] rendered with partials/toggle.ejs
+    tunables: { itemsPerPage, inviteDays }, each { name, label, card, help, field, min, max, value, effective: { value,
+      sourceLabel } }; each number field goes in the card its TUNABLES entry names (domain/limits.js)
+      value is the field value (the .env value when none saved), effective what is in force and where it comes from
+    newAccounts: the saved New accounts switch (on when never saved); newAccountsInEffect: e.g. 'On (.env)'
+    timeFormatChoices: [{ value, label }] the time format buttons (domain/time-formats.js); timeFormat: the saved
+      format (shown checked); timeFormatInEffect: the format in force with its source, e.g. '24-hour (.env)'
+    paths: app.locals (config/urls.js PATHS), for links and form actions
+  The route passes scripts: ['save-bar']. The save bar (partials/save-bar.ejs, hidden until public/js/save-bar.js
+  counts an unsaved change) is the only "Save settings" with JavaScript; without it the form shows its own button.
+-%>
+<%- include('../../partials/notices', { notices: pageNotices }) %>
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+  <form id="settings-form" action="<%= paths.admin.settings %>" method="post" class="space-y-6 lg:col-span-2" autocomplete="off">
+    <%- include('../../partials/csrf-field') %>
+    <section class="card">
+      <div class="card-head"><h2>Override switches</h2></div>
+      <div class="card-body space-y-4">
+        <% switches.forEach(function (toggle) { %>
+          <%- include('../../partials/toggle', { toggle }) %>
+        <% }); %>
+      </div>
+    </section>
+    <% const cards = [...new Set(['Invites', ...Object.values(tunables).map((tunable) => tunable.card)])]; %>
+    <% cards.forEach(function (card) { %>
+      <section class="card">
+        <div class="card-head"><h2><%= card %></h2></div>
+        <div class="card-body space-y-4">
+          <% if (card === 'Invites') { %>
+            <%- include('../../partials/toggle', { toggle: { name: 'new_accounts', title: 'New accounts', help: 'Turn off to stop anyone creating an account. Pending invites are kept and work again when you turn it back on. Used only while "Use custom new accounts setting" is on.', checked: newAccounts } }) %>
+          <% } %>
+          <% Object.values(tunables).filter((tunable) => tunable.card === card).forEach(function (tunable) { %>
+            <div><%- include('../../partials/number-field', { numberField: { tunable, help: tunable.help } }) %></div>
+          <% }); %>
+        </div>
+      </section>
+    <% }); %>
+    <section class="card">
+      <div class="card-head"><h2>Display</h2></div>
+      <div class="card-body">
+        <%- include('../../partials/choice-buttons', { choiceSet: { name: 'time_format', legend: 'Time format', choices: timeFormatChoices, checked: timeFormat, help: 'How times show on the activity, user and invite pages. Used only while "Use custom time format" is on.' } }) %>
+      </div>
+    </section>
+    <noscript><button type="submit" class="btn btn-primary">Save settings</button></noscript>
+  </form>
+
+  <section class="card h-fit" data-widget="status">
+    <div class="card-head"><h2>In effect now</h2></div>
+    <div class="card-body text-sm">
+      <dl class="grid grid-cols-[7rem_1fr] gap-y-2">
+        <% Object.values(tunables).forEach(function (tunable) { %>
+          <dt class="text-slate-500"><%= tunable.label %></dt>
+          <dd data-tunable="<%= tunable.name %>"><%= tunable.effective.value %> (<%= tunable.effective.sourceLabel %>)</dd>
+        <% }); %>
+        <dt class="text-slate-500">New accounts</dt>
+        <dd data-new-accounts><%= newAccountsInEffect %></dd>
+        <dt class="text-slate-500">Time format</dt>
+        <dd data-time-format><%= timeFormatInEffect %></dd>
+      </dl>
+    </div>
+  </section>
+</div>
+<%- include('../../partials/save-bar', { saveBar: { form: 'settings-form', label: 'Save settings' } }) %>

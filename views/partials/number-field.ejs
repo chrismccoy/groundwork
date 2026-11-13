@@ -1,0 +1,12 @@
+<%#
+  A labelled whole-number field for one tunable setting, with its range and when it applies under it.
+  Included by pages/admin/settings.ejs, once per tunable.
+  Locals (one object, so nothing is inherited from the including page):
+    numberField: { tunable, help }
+      tunable: { label, field, min, max, value } from routes/pages/admin/settings.js
+      help: what the number is for, shown before its range
+-%>
+<% const { tunable, help } = numberField; -%>
+<label for="<%= tunable.field %>" class="field-label"><%= tunable.label %></label>
+<input id="<%= tunable.field %>" name="<%= tunable.field %>" type="number" inputmode="numeric" min="<%= tunable.min %>" max="<%= tunable.max %>" step="1" value="<%= tunable.value %>" class="field-input w-32" />
+<p class="help"><%= help %> <%= tunable.min %> to <%= tunable.max %>; used only while its "Use custom" switch is on.</p>

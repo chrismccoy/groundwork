@@ -1,0 +1,26 @@
+<%#
+  Success and error notices, shown above a page's content or a form.
+  Included by the admin pages, the sign-in, invite, reset and account forms and the user delete page.
+  Locals (one object, so nothing is inherited from the including page; a missing object throws, so the mistake
+  shows as an error page rather than a silently missing message):
+    notices: { notice, error }, each optional
+      notice: success message (green, role="status")
+      error: error message (red, role="alert")
+  Each notice has a dismiss button (partials/notice-dismiss.ejs).
+-%>
+<% if (!locals.notices) throw new Error('notices: pass { notices: { notice, error } }');
+   const { notice, error } = notices; -%>
+<% if (notice) { %>
+  <div class="notice notice-ok" role="status" data-notice>
+    <%- include('icon', { name: 'fa-solid fa-circle-check' }) %>
+    <span><%= notice %></span>
+    <%- include('notice-dismiss') %>
+  </div>
+<% } %>
+<% if (error) { %>
+  <div class="notice notice-error" role="alert" data-notice>
+    <%- include('icon', { name: 'fa-solid fa-circle-exclamation' }) %>
+    <span><%= error %></span>
+    <%- include('notice-dismiss') %>
+  </div>
+<% } %>

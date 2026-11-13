@@ -1,0 +1,17 @@
+<%#
+  Dashboard (signed-in shell): the placeholder card where an app built on this starter puts its home page, then the
+  person's five latest My activity entries (partials/recent-activity.ejs).
+  Rendered by GET /dashboard (routes/pages/dashboard.js).
+  Locals:
+    title, user (chrome locals)
+    activity: up to 5 activity rows (routes/view/activity-page.js toActivityRow)
+    paths: app.locals (config/urls.js), for links
+-%>
+<section data-widget="app-start" class="card">
+  <div class="card-head"><h2>Your app starts here</h2></div>
+  <div class="card-body text-sm text-slate-600">
+    Every signed-in person lands on this page. Replace this card with your app's home page in
+    <code>views/pages/dashboard.ejs</code>.
+  </div>
+</section>
+<%- include('../partials/recent-activity', { recent: { rows: activity, href: paths.activity, admin: false } }) %>

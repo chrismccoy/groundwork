@@ -1,0 +1,16 @@
+<%#
+  A form that POSTs with its CSRF field and one submit button, for actions that need no fields (Revoke,
+  Disable or Enable account, ...).
+  Included by partials/rows/invite.ejs and partials/admin/user-profile.ejs.
+  Locals: post (one object, so nothing is inherited from the including page):
+    action: POST URL
+    label: button text
+    btn: the button's classes after .btn, e.g. 'btn-quiet btn-sm'
+    icon: optional Font Awesome class string shown before the label
+    formClass: optional class attribute of the form
+  csrfToken (chrome local), for partials/csrf-field.ejs
+-%>
+<form action="<%= post.action %>" method="post"<% if (post.formClass) { %> class="<%= post.formClass %>"<% } %>>
+  <%- include('csrf-field') %>
+  <button type="submit" class="btn <%= post.btn %>"><% if (post.icon) { %><%- include('icon', { name: post.icon }) %> <% } %><%= post.label %></button>
+</form>
