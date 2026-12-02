@@ -19,6 +19,8 @@ import { csrf } from './routes/middleware/csrf.js';
 import { requireUser } from './routes/middleware/guards.js';
 import { errorHandler, notFoundHandler } from './routes/middleware/errors.js';
 import { mountAdminRoutes, mountPublicRoutes, mountUserRoutes } from './routes/index.js';
+import { adminAllowList, adminNoStore } from './routes/middleware/admin-allow-list.js';
+import { ADMIN_PREFIX } from './config/urls.js';
 import { HOUSEKEEPING_INTERVAL_MS, runBootTasks, startHousekeepingTimer } from './app/boot-tasks.js';
 import { systemNow } from './lib/time.js';
 
@@ -37,6 +39,7 @@ export function createApp(context) {
   Object.assign(app.locals, APP_LOCALS);
 
   app.use(securityHeaders(config));
+  app.use(ADMIN_PREFIX, adminNoStore, adminAllowList(config.adminAllowList?.ips ?? []));
   app.use(publicFiles());
   app.get('/favicon.ico', noFavicon);
   app.use(...formBodies());

@@ -220,7 +220,7 @@ test('without SETTINGS_ENC_KEY the invites list has no Copy and says how to enab
   const list = await app.get(admin, PATHS.admin.invites);
   assert.doesNotMatch(list.html, /data-copy-link=/);
   assert.match(list.html, /data-copy-help/);
-  assert.notEqual(list.res.headers.get('cache-control'), 'no-store');
+  assert.equal(list.res.headers.get('cache-control'), 'no-store');
 });
 
 test('user-delete: the refusal shows only its own error, never an inherited page notice', async () => {

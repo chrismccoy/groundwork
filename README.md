@@ -120,6 +120,7 @@ Every setting lives in `.env` (see `.env.example`).
 | `NODE_ENV` | `development` | `production` requires the secrets, the admin pair and `PUBLIC_URL` |
 | `PORT`, `HOST` | `3000`, `127.0.0.1` | where the app listens (`PORT` 1 to 65535) |
 | `TRUST_PROXY` | off | `1` behind nginx; also makes the session cookie Secure |
+| `ADMIN_ALLOWED_IPS` | | addresses or CIDR ranges allowed into the admin area, comma separated; empty allows everyone; needs `TRUST_PROXY`, and a bad entry stops the app at start |
 | `PUBLIC_URL` | | base of invite and reset links, an absolute `http` or `https` address; required in production (elsewhere links use the request host, and the server warns at start) |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | | the owner admin, synced at every start (role, enabled, password); `ADMIN_NAME` names the account when it is created, at most 80 characters |
 | `SESSION_SECRET` | | signs anonymous form tokens; required in production |

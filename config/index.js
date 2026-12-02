@@ -10,6 +10,7 @@ import { EMAIL_PATTERN, normalizeEmail } from '../lib/email.js';
 import { digitsInt } from '../lib/params.js';
 import { MS_PER_DAY } from '../lib/time.js';
 import { LOG_LEVELS } from '../lib/logger.js';
+import { parseAllowedIps } from '../lib/ip-range.js';
 
 
 const MAX_PORT = 65535;
@@ -92,6 +93,14 @@ function trustSetting(value) {
   return digitsInt(text) ?? text;
 }
 
+function allowListSetting(value) {
+  try {
+    return { ips: parseAllowedIps(value), problem: null };
+  } catch (error) {
+    return { ips: [], problem: error.message };
+  }
+}
+
 function resolveDatabasePath(value) {
   const raw = (value ?? '').trim();
   if (raw === MEMORY_DATABASE || raw.startsWith(FILE_SCHEME)) return raw;
@@ -131,6 +140,7 @@ export function loadConfig(source, { envFile = source === undefined } = {}) {
     port: numbers.port,
     host: (env.HOST ?? '').trim() || DEFAULT_HOST,
     trustProxy,
+    adminAllowList: allowListSetting(env.ADMIN_ALLOWED_IPS),
     publicUrl: (env.PUBLIC_URL ?? '').trim().replace(/\/+$/, '') || null,
     session: {
       secret: env.SESSION_SECRET ?? '',
@@ -178,6 +188,15 @@ export function assertConfig(config) {
   if (config.timeFormat === null) problems.push(`TIME_FORMAT: ${TIME_FORMAT_MESSAGE}`);
   if (config.databasePath.startsWith(FILE_SCHEME)) {
     problems.push('DATABASE_PATH must be a file path or :memory:; SQLite file: URIs are not supported.');
+  }
+  const allowList = config.adminAllowList ?? { ips: [], problem: null };
+  if (allowList.problem) {
+    problems.push(allowList.problem);
+  } else if (allowList.ips.length && config.trustProxy === false) {
+    problems.push(
+      'ADMIN_ALLOWED_IPS needs TRUST_PROXY set as well, or every request looks like it came from the proxy. ' +
+        'Use TRUST_PROXY=1 behind one reverse proxy.',
+    );
   }
   if (config.publicUrl && !isHttpUrl(config.publicUrl)) {
     problems.push('PUBLIC_URL must be an absolute http or https address, such as https://app.example.com.');
