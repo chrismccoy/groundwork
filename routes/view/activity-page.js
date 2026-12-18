@@ -26,7 +26,6 @@ export const KIND_TONES = Object.freeze({
 
 const areaLabel = (area) => area.charAt(0).toUpperCase() + area.slice(1);
 
-
 export const toActivityRow = (row, timeFormat) => ({
   when: formatUtc(row.when, timeFormat),
   who: row.who,

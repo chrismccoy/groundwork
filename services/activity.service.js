@@ -20,9 +20,6 @@ const NON_USER_ACTORS = Object.freeze({ visitor: 'Visitor', system: 'System' });
 
 const displayName = (row) => row.display_name?.trim() || (row.email ?? null);
 
-
-
-
 export function createActivityService({
   activity,
   users,

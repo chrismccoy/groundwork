@@ -12,7 +12,6 @@ import { MS_PER_DAY } from '../lib/time.js';
 import { LOG_LEVELS } from '../lib/logger.js';
 import { parseAllowedIps } from '../lib/ip-range.js';
 
-
 const MAX_PORT = 65535;
 
 const MAX_DAYS = 3650;

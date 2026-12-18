@@ -5,7 +5,6 @@ import { hashPassword } from '../../lib/password.js';
 import { freshDb } from './db.js';
 import { TEST_PASSWORD, silentLogger } from './constants.js';
 
-
 export function testConfig(env = {}) {
   return loadConfig({
     NODE_ENV: 'test',

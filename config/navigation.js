@@ -2,8 +2,6 @@ import { deepFreeze } from '../lib/deep-freeze.js';
 import { isAdmin } from '../domain/roles.js';
 import { PATHS } from './urls.js';
 
-
-
 export const NAV_GROUPS = deepFreeze([
   {
     key: 'main',

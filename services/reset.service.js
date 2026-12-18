@@ -7,7 +7,6 @@ import { createLinkLookup } from '../domain/links.js';
 import { RESET_HOURS } from '../domain/limits.js';
 import { NOOP_ACTIVITY } from './activity.service.js';
 
-
 export function createResetService({
   runInTransaction,
   resetTokens,

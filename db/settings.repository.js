@@ -2,7 +2,6 @@ import { nowIso, systemNow } from '../lib/time.js';
 import { NOOP_LOGGER } from '../lib/logger.js';
 import { readJsonColumn, writeJsonColumn } from './json-column.js';
 
-
 export function createSettingsRepository(db, { now = systemNow, logger = NOOP_LOGGER } = {}) {
   const allStmt = db.prepare('SELECT key, value FROM settings');
   const getStmt = db.prepare('SELECT value FROM settings WHERE key = ?');

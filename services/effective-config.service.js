@@ -2,9 +2,6 @@ import { TUNABLES, envTunable, storedTunable } from '../domain/limits.js';
 import { SETTING_KEYS, storedNewAccounts, storedTimeFormat } from '../domain/settings.js';
 import { DEFAULT_TIME_FORMAT } from '../domain/time-formats.js';
 
-
-
-
 export function createEffectiveConfigService({ settings, config }) {
   function resolveTunable(name, values) {
     const saved = storedTunable(values, name);

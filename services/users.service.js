@@ -6,7 +6,6 @@ import { NOOP_ACTIVITY } from './activity.service.js';
 
 const LAST_ADMIN_MESSAGE = 'At least one admin must remain.';
 
-
 export function createUsersService({
   runInTransaction,
   users,

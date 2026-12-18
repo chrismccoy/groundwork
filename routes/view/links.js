@@ -8,7 +8,6 @@ export const inviteUrl = (publicUrl, req, token) => `${baseUrl(publicUrl, req)}$
 
 export const resetUrl = (publicUrl, req, token) => `${baseUrl(publicUrl, req)}${PATH_TO.reset(token)}`;
 
-
 export function createLinks(publicUrl) {
   return Object.freeze({
     invite: (req, token) => inviteUrl(publicUrl, req, token),

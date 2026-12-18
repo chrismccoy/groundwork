@@ -16,7 +16,6 @@ export function openDatabase(file) {
   return db;
 }
 
-
 export function createTransactionRunner(db, { logger = NOOP_LOGGER } = {}) {
   let pending = null;
 

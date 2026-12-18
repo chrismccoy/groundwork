@@ -8,7 +8,6 @@ import { assertNotEnvAdmin } from '../domain/accounts.js';
 import { MAX_DISPLAY_NAME, MIN_PASSWORD_LENGTH } from '../domain/limits.js';
 import { NOOP_ACTIVITY } from './activity.service.js';
 
-
 export function createAuthService({
   users,
   sessions,

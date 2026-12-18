@@ -2,8 +2,6 @@ import { nowIso, systemNow } from '../lib/time.js';
 import { clampLimit, cursorId } from '../lib/paging.js';
 import { USER_HIDDEN_AREAS } from '../domain/activity.js';
 
-
-
 export function activityListSql(used) {
   return `SELECT * FROM activity${activityWhere(used)} ORDER BY id DESC LIMIT @limit`;
 }

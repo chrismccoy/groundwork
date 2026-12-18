@@ -50,8 +50,6 @@ function settingChanges(before, after, envValues = {}) {
   return changes;
 }
 
-
-
 export function createSettingsService({ runInTransaction, settings, activityService = NOOP_ACTIVITY, envValues = {} }) {
   function current(stored = settings.all()) {
     return {

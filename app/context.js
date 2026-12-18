@@ -37,7 +37,6 @@ export function createLimiters(repository, rateLimit, now) {
   };
 }
 
-
 export function createRepositories(db, { now = systemNow, logger } = {}) {
   return {
     users: createUsersRepository(db, { now }),
@@ -49,7 +48,6 @@ export function createRepositories(db, { now = systemNow, logger } = {}) {
     activity: createActivityRepository(db, { now }),
   };
 }
-
 
 export function createAppContext({
   config,

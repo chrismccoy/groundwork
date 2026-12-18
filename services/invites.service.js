@@ -15,8 +15,6 @@ const NEW_ACCOUNTS_CLOSED = 'New accounts are closed.';
 const CREATE_WHILE_CLOSED =
   'New accounts are closed, so invites cannot be created. Open them in Settings or with ALLOW_NEW_ACCOUNTS in .env.';
 
-
-
 export function createInvitesService({
   runInTransaction,
   invites,

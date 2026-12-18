@@ -1,7 +1,6 @@
 import { hashToken } from '../lib/tokens.js';
 import { nowIso, systemNow, toIso } from '../lib/time.js';
 
-
 export function createSessionsRepository(db, { now = systemNow } = {}) {
   const insertStmt = db.prepare(
     'INSERT INTO sessions (token_hash, user_id, csrf_token, created_at, expires_at) VALUES (?, ?, ?, ?, ?)',

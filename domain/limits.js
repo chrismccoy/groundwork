@@ -9,7 +9,6 @@ export const MAX_INVITE_LABEL = 80;
 
 export const RESET_HOURS = 24;
 
-
 export const TUNABLES = deepFreeze({
   itemsPerPage: {
     env: 'ITEMS_PER_PAGE',

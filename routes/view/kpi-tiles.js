@@ -7,7 +7,6 @@ function usersLine(stats) {
   return [...roles, `${stats.disabled} disabled`].join(', ');
 }
 
-
 export function toKpiTiles({ userStats, pendingInvites }) {
   return [
     { stat: 'users', label: 'Users', value: userStats.total, help: usersLine(userStats), tone: 'brand' },
